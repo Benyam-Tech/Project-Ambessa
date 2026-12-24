@@ -1,0 +1,2211 @@
+# Code Generated from Google Gemini **Subject to Review**
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Ambessa — Lesson 1: Beyond Greetings</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & EARTHY ETHIOPIAN-INSPIRED PALETTE (100% OFFLINE)
+       ========================================================================== */
+    :root {
+      --bg-parchment: #f6f1e7;
+      --bg-ivory: #fffdf8;
+      --bg-sand: #ede4d3;
+      --ink-charcoal: #1e1a17;
+      --ink-muted: #5e554c;
+      --ink-subtle: #877c70;
+
+      --accent-terracotta: #b84826;
+      --accent-terracotta-dark: #943619;
+      --accent-terracotta-soft: #fae8e2;
+
+      --accent-gold: #c68928;
+      --accent-gold-dark: #8a5c12;
+      --accent-gold-soft: #fbf1dc;
+
+      --accent-emerald: #1f6e4a;
+      --accent-emerald-dark: #154e34;
+      --accent-emerald-soft: #e1f3ea;
+
+      --border-warm: #dfd4c0;
+      --shadow-sm: 0 2px 6px rgba(30, 26, 23, 0.06);
+      --shadow-md: 0 10px 28px rgba(30, 26, 23, 0.09);
+      --shadow-lg: 0 18px 42px rgba(30, 26, 23, 0.14);
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 9999px;
+
+      --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-fidel: "Nyala", "Abyssinica SIL", "Noto Sans Ethiopic", "Kefa", "Ebrima", system-ui, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --transition-fast: 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      --transition-smooth: 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-parchment);
+      background-image: radial-gradient(rgba(198, 137, 40, 0.08) 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--ink-charcoal);
+      font-family: var(--font-ui);
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* ==========================================================================
+       2. HEADER, TIER FILTER PILLS & LIVE RETENTION STATS BAR
+       ========================================================================== */
+    .top-header {
+      background: var(--bg-ivory);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .brand-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-terracotta);
+    }
+
+    .brand-kicker .lion-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-emerald), var(--accent-gold), var(--accent-terracotta));
+    }
+
+    .brand-title {
+      font-size: clamp(1.25rem, 2.8vw, 1.65rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink-charcoal);
+    }
+
+    /* Retention Stats Bar */
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-parchment);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-pill);
+      padding: 6px 13px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-charcoal);
+    }
+
+    .stat-pill .stat-label {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .stat-pill .stat-value {
+      font-weight: 800;
+    }
+
+    .stat-mastery .stat-value { color: var(--accent-emerald); }
+    .stat-streak .stat-value { color: var(--accent-gold-dark); }
+    .stat-review .stat-value { color: var(--accent-terracotta); }
+
+    /* Tier Filter Pills Row */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-warm);
+    }
+
+    .tier-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tier-pill {
+      appearance: none;
+      border: 1px solid var(--border-warm);
+      background: var(--bg-parchment);
+      color: var(--ink-muted);
+      font-family: var(--font-ui);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .tier-pill:hover {
+      border-color: var(--accent-terracotta);
+      color: var(--ink-charcoal);
+    }
+
+    .tier-pill.active {
+      background: var(--ink-charcoal);
+      color: var(--bg-ivory);
+      border-color: var(--ink-charcoal);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .batch-indicator {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--bg-sand);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* ==========================================================================
+       3. THREE-STAGE VISUAL PROGRESS STEPPER
+       ========================================================================== */
+    .stepper-card {
+      background: var(--bg-ivory);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stepper-track {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: var(--bg-parchment);
+      opacity: 0.65;
+      transition: all var(--transition-smooth);
+    }
+
+    .step-item.active {
+      opacity: 1;
+      background: var(--accent-gold-soft);
+      border-color: rgba(198, 137, 40, 0.45);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-item.completed {
+      opacity: 1;
+      background: var(--accent-emerald-soft);
+      border-color: rgba(31, 110, 74, 0.35);
+    }
+
+    .step-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      background: var(--border-warm);
+      color: var(--ink-charcoal);
+    }
+
+    .step-item.active .step-badge {
+      background: var(--accent-gold);
+      color: #fff;
+    }
+
+    .step-item.completed .step-badge {
+      background: var(--accent-emerald);
+      color: #fff;
+    }
+
+    .step-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .step-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-charcoal);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .step-sub {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (max-width: 640px) {
+      .stepper-track {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       4. MAIN STAGE ARENA & SHARED UI COMPONENTS
+       ========================================================================== */
+    .stage-arena {
+      background: var(--bg-ivory);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      animation: fadeSlideIn 220ms ease-out;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-warm);
+    }
+
+    .stage-title-wrap h2 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--ink-charcoal);
+    }
+
+    .stage-title-wrap p {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* Training Wheels Toggle Switch */
+    .wheels-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-parchment);
+      border: 1px solid var(--border-warm);
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-charcoal);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      user-select: none;
+    }
+
+    .wheels-toggle:hover {
+      border-color: var(--accent-gold);
+    }
+
+    .wheels-toggle.on {
+      background: var(--accent-gold-soft);
+      border-color: var(--accent-gold);
+      color: var(--accent-gold-dark);
+    }
+
+    .wheels-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--ink-subtle);
+      transition: background var(--transition-fast);
+    }
+
+    .wheels-toggle.on .wheels-dot {
+      background: var(--accent-gold);
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: var(--font-ui);
+      font-size: 0.94rem;
+      font-weight: 700;
+      padding: 13px 22px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent-terracotta);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(184, 72, 38, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-terracotta-dark);
+    }
+
+    .btn-emerald {
+      background: var(--accent-emerald);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(31, 110, 74, 0.24);
+    }
+
+    .btn-emerald:hover:not(:disabled) {
+      background: var(--accent-emerald-dark);
+    }
+
+    .btn-secondary {
+      background: var(--bg-parchment);
+      color: var(--ink-charcoal);
+      border: 1px solid var(--border-warm);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-sand);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ==========================================================================
+       5. STAGE 1: KINNU-STYLE BITE-SIZED PRIMER CARDS
+       ========================================================================== */
+    .primer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .primer-card {
+      background: var(--bg-parchment);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      transition: transform var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .primer-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-gold);
+    }
+
+    .primer-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    .badge-beginner {
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald-dark);
+    }
+
+    .badge-intermediate {
+      background: var(--accent-gold-soft);
+      color: var(--accent-gold-dark);
+    }
+
+    .badge-mastery {
+      background: var(--accent-terracotta-soft);
+      color: var(--accent-terracotta-dark);
+    }
+
+    .badge-id {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-subtle);
+    }
+
+    .fidel-hero {
+      font-family: var(--font-fidel);
+      font-size: clamp(2rem, 4.5vw, 2.65rem);
+      font-weight: 700;
+      color: var(--ink-charcoal);
+      line-height: 1.3;
+      text-align: center;
+      padding: 14px 8px;
+      background: var(--bg-ivory);
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(223, 212, 192, 0.8);
+    }
+
+    .phonetic-line {
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent-terracotta);
+      min-height: 24px;
+      transition: opacity var(--transition-fast), filter var(--transition-fast);
+    }
+
+    .phonetic-line.dimmed {
+      opacity: 0.14;
+      filter: blur(4px);
+      user-select: none;
+    }
+
+    .english-line {
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink-charcoal);
+    }
+
+    .note-box {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      background: rgba(255, 253, 248, 0.75);
+      border-left: 3px solid var(--accent-gold);
+      padding: 8px 10px;
+      border-radius: 0 8px 8px 0;
+      line-height: 1.45;
+    }
+
+    .stage-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 8px;
+    }
+
+    /* ==========================================================================
+       6. STAGE 2 & 3: ELEVATE-STYLE ACTIVE DRILLS & SPACED INTERLEAVING
+       ========================================================================== */
+    .drill-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .drill-progress-bar {
+      flex: 1;
+      height: 10px;
+      background: var(--bg-sand);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .drill-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-gold), var(--accent-emerald));
+      border-radius: var(--radius-pill);
+      transition: width var(--transition-smooth);
+    }
+
+    .drill-counter {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .drill-type-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-sand);
+      color: var(--ink-charcoal);
+      align-self: flex-start;
+    }
+
+    .drill-prompt-card {
+      background: var(--bg-parchment);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .drill-question {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink-charcoal);
+      line-height: 1.45;
+    }
+
+    .drill-fidel-stimulus {
+      font-family: var(--font-fidel);
+      font-size: clamp(2.1rem, 5vw, 2.9rem);
+      font-weight: 700;
+      color: var(--ink-charcoal);
+      text-align: center;
+      padding: 14px;
+      background: var(--bg-ivory);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-warm);
+    }
+
+    .drill-hint-reveal {
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--accent-terracotta);
+    }
+
+    /* Multiple Choice Options (Drill A & C & Stage 3) */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .options-grid.two-col {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .option-btn {
+      appearance: none;
+      text-align: left;
+      background: var(--bg-ivory);
+      border: 2px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: all var(--transition-fast);
+      font-family: var(--font-ui);
+      color: var(--ink-charcoal);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent-gold);
+      background: var(--accent-gold-soft);
+      transform: translateY(-1px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct {
+      border-color: var(--accent-emerald);
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald-dark);
+    }
+
+    .option-btn.wrong {
+      border-color: var(--accent-terracotta);
+      background: var(--accent-terracotta-soft);
+      color: var(--accent-terracotta-dark);
+    }
+
+    .option-fidel {
+      font-family: var(--font-fidel);
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .option-sub {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    /* Drill Type B: Tile Phrase Builder */
+    .builder-tray {
+      min-height: 64px;
+      background: var(--bg-ivory);
+      border: 2px dashed var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .builder-tray.has-items {
+      border-style: solid;
+      border-color: var(--accent-gold);
+    }
+
+    .builder-tray.correct {
+      border-color: var(--accent-emerald);
+      background: var(--accent-emerald-soft);
+    }
+
+    .builder-tray.wrong {
+      border-color: var(--accent-terracotta);
+      background: var(--accent-terracotta-soft);
+    }
+
+    .builder-placeholder {
+      font-size: 0.86rem;
+      color: var(--ink-subtle);
+      font-style: italic;
+    }
+
+    .tile-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 8px 0;
+    }
+
+    .fidel-tile {
+      appearance: none;
+      font-family: var(--font-fidel);
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: var(--bg-ivory);
+      color: var(--ink-charcoal);
+      border: 2px solid var(--border-warm);
+      border-bottom-width: 4px;
+      border-radius: var(--radius-sm);
+      padding: 10px 18px;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .fidel-tile:hover:not(:disabled) {
+      border-color: var(--accent-terracotta);
+      transform: translateY(-2px);
+    }
+
+    .fidel-tile.used {
+      opacity: 0.28;
+      pointer-events: none;
+    }
+
+    .fidel-tile.in-tray {
+      background: var(--accent-gold-soft);
+      border-color: var(--accent-gold);
+    }
+
+    /* Immediate Crisp Feedback Banner */
+    .feedback-banner {
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      animation: fadeSlideIn 180ms ease-out;
+    }
+
+    .feedback-banner.success {
+      background: var(--accent-emerald-soft);
+      border: 1px solid rgba(31, 110, 74, 0.45);
+      color: var(--accent-emerald-dark);
+    }
+
+    .feedback-banner.error {
+      background: var(--accent-terracotta-soft);
+      border: 1px solid rgba(184, 72, 38, 0.45);
+      color: var(--accent-terracotta-dark);
+    }
+
+    .feedback-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .feedback-why {
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: var(--ink-charcoal);
+    }
+
+    /* ==========================================================================
+       7. LESSON COMPLETION SUMMARY SCREEN
+       ========================================================================== */
+    .summary-hero {
+      text-align: center;
+      padding: 12px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .summary-score-ring {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: var(--accent-emerald-soft);
+      border: 4px solid var(--accent-emerald);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-emerald-dark);
+    }
+
+    .summary-score-ring strong {
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .summary-score-ring span {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .summary-lists {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .summary-box {
+      background: var(--bg-parchment);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .summary-box h3 {
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .summary-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .summary-chip {
+      font-size: 0.82rem;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-ivory);
+      border: 1px solid var(--border-warm);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .summary-chip .fidel-mini {
+      font-family: var(--font-fidel);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    /* ==========================================================================
+       8. COLLAPSIBLE "JSON CURRICULUM STUDIO" DRAWER
+       ========================================================================== */
+    .studio-drawer {
+      background: var(--bg-ivory);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .studio-toggle-bar {
+      width: 100%;
+      appearance: none;
+      background: var(--bg-sand);
+      border: none;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-family: var(--font-ui);
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--ink-charcoal);
+      transition: background var(--transition-fast);
+    }
+
+    .studio-toggle-bar:hover {
+      background: #e4d8c2;
+    }
+
+    .studio-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-top: 1px solid var(--border-warm);
+    }
+
+    .studio-body.hidden {
+      display: none;
+    }
+
+    .studio-desc {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .json-editor {
+      width: 100%;
+      min-height: 270px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.45;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-warm);
+      background: #1d1a18;
+      color: #f4ede1;
+      resize: vertical;
+    }
+
+    .studio-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .studio-status {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .studio-status.ok {
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald-dark);
+    }
+
+    .studio-status.err {
+      background: var(--accent-terracotta-soft);
+      color: var(--accent-terracotta-dark);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ======================================================================
+         1. HEADER, TIER FILTER PILLS & LIVE RETENTION STATS BAR
+         ====================================================================== -->
+    <header class="top-header">
+      <div class="brand-row">
+        <div class="brand-title-group">
+          <div class="brand-kicker">
+            <span class="lion-dot" aria-hidden="true"></span>
+            <span>Amharic Script-First Trainer · Offline Prototype</span>
+          </div>
+          <h1 class="brand-title">Project Ambessa — Lesson 1: Beyond Greetings</h1>
+        </div>
+
+        <div class="stats-bar" aria-label="Live Retention Statistics">
+          <div class="stat-pill stat-mastery" title="Percentage of lesson cards mastered in drills">
+            <span class="stat-label">Mastery</span>
+            <span class="stat-value" id="stat-mastery">0%</span>
+          </div>
+          <div class="stat-pill stat-streak" title="Current consecutive correct answers">
+            <span class="stat-label">Streak</span>
+            <span class="stat-value" id="stat-streak">0 🔥</span>
+          </div>
+          <div class="stat-pill stat-review" title="Cards missed and queued for spaced interleaving">
+            <span class="stat-label">Needs Review</span>
+            <span class="stat-value" id="stat-review">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="tier-pills" role="tablist" aria-label="Filter by learner tier">
+          <button type="button" class="tier-pill active" data-tier="all" id="pill-all">Full Lesson (10)</button>
+          <button type="button" class="tier-pill" data-tier="beginner" id="pill-beginner">Beginner Warm-Up</button>
+          <button type="button" class="tier-pill" data-tier="intermediate" id="pill-intermediate">Intermediate</button>
+          <button type="button" class="tier-pill" data-tier="mastery" id="pill-mastery">Mastery</button>
+        </div>
+
+        <div class="batch-indicator" id="batch-indicator">
+          Micro-Batch 1 of 4 · Cards 1–3
+        </div>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         2. THREE-STAGE VISUAL PROGRESS STEPPER
+         ====================================================================== -->
+    <nav class="stepper-card" aria-label="Learning Loop Stages">
+      <div class="stepper-track">
+        <div class="step-item active" id="step-1">
+          <span class="step-badge">1</span>
+          <div class="step-text">
+            <span class="step-name">Bite-Sized Primer</span>
+            <span class="step-sub">Kinnu-style 3-card exposure</span>
+          </div>
+        </div>
+        <div class="step-item" id="step-2">
+          <span class="step-badge">2</span>
+          <div class="step-text">
+            <span class="step-name">Active Drills</span>
+            <span class="step-sub">Elevate-style context &amp; nuance</span>
+          </div>
+        </div>
+        <div class="step-item" id="step-3">
+          <span class="step-badge">3</span>
+          <div class="step-text">
+            <span class="step-name">Memory Lock-In</span>
+            <span class="step-sub">No-crutch spaced interleaving</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ======================================================================
+         3. DYNAMIC STAGE ARENA (PRIMER / DRILLS / LOCK-IN / SUMMARY)
+         ====================================================================== -->
+    <main id="stage-arena" class="stage-arena" aria-live="polite">
+      <!-- Rendered dynamically by JS -->
+    </main>
+
+    <!-- ======================================================================
+         4. COLLAPSIBLE "JSON CURRICULUM STUDIO" DRAWER
+         ====================================================================== -->
+    <section class="studio-drawer" aria-label="JSON Curriculum Studio">
+      <button type="button" class="studio-toggle-bar" id="studio-toggle-btn" aria-expanded="false">
+        <span>🛠️ Edit Lesson JSON (Curriculum Studio — Live Data Inspector)</span>
+        <span id="studio-chevron">▼ Open</span>
+      </button>
+      <div class="studio-body hidden" id="studio-body">
+        <p class="studio-desc">
+          Curriculum data stays cleanly decoupled from game logic. Edit existing cards or add new objects matching
+          <code>{ id, tier, promptType, fidel, phoneticHint, english, notes }</code>, then reload the prototype immediately.
+        </p>
+        <textarea id="json-editor" class="json-editor" spellcheck="false" aria-label="Lesson 1 JSON Data"></textarea>
+        <div class="studio-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="reload-json-btn">
+            Reload Game with Updated JSON
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="copy-json-btn">
+            Copy JSON
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="download-json-btn">
+            Download lesson-01.json
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="reset-progress-btn">
+            Reset Saved Progress
+          </button>
+        </div>
+        <div id="studio-status" class="studio-status hidden"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. EXACT 10-CARD LESSON 1 DATASET (SOURCE OF TRUTH)
+       ========================================================================== */
+    const DEFAULT_LESSON_DATA = [
+      {
+        "id": "l01-01",
+        "tier": "beginner",
+        "promptType": "warm_up",
+        "fidel": "ሰላም",
+        "phoneticHint": "Selam",
+        "english": "Hello (Peace)",
+        "notes": "Show fidel alongside phonetic hint for beginners."
+      },
+      {
+        "id": "l01-02",
+        "tier": "beginner",
+        "promptType": "warm_up",
+        "fidel": "እንዴት ነህ",
+        "phoneticHint": "endet neh",
+        "english": "How are you (Man)",
+        "notes": "Show fidel alongside phonetic hint for beginners."
+      },
+      {
+        "id": "l01-03",
+        "tier": "beginner",
+        "promptType": "warm_up",
+        "fidel": "እንዴት ነሽ",
+        "phoneticHint": "endet nesh",
+        "english": "How are you (Woman)",
+        "notes": "Show fidel alongside phonetic hint for beginners."
+      },
+      {
+        "id": "l01-04",
+        "tier": "beginner",
+        "promptType": "warm_up",
+        "fidel": "እባክዎ",
+        "phoneticHint": "ibakwo",
+        "english": "Please (Formal)",
+        "notes": "Show fidel alongside phonetic hint for beginners."
+      },
+      {
+        "id": "l01-05",
+        "tier": "beginner",
+        "promptType": "warm_up",
+        "fidel": "እባክህ",
+        "phoneticHint": "ibakih",
+        "english": "Please (Man)",
+        "notes": "Show fidel alongside phonetic hint for beginners."
+      },
+      {
+        "id": "l01-06",
+        "tier": "beginner",
+        "promptType": "warm_up",
+        "fidel": "እባክሽ",
+        "phoneticHint": "ibakish",
+        "english": "Please (Woman)",
+        "notes": "Show fidel alongside phonetic hint for beginners."
+      },
+      {
+        "id": "l01-07",
+        "tier": "beginner",
+        "promptType": "warm_up",
+        "fidel": "አመሰግናለሁ",
+        "phoneticHint": "ameseginalehu",
+        "english": "Thank you",
+        "notes": "Core everyday word; learners can toggle hints later as confidence grows."
+      },
+      {
+        "id": "l01-08",
+        "tier": "intermediate",
+        "promptType": "beyond_greetings",
+        "fidel": "ምን እየሰሩ ነው?",
+        "phoneticHint": "min iyeseru new?",
+        "english": "What are you working on / doing? (respectful/plural)",
+        "notes": "Helps greeting-familiar testers move into real conversation."
+      },
+      {
+        "id": "l01-09",
+        "tier": "intermediate",
+        "promptType": "beyond_greetings",
+        "fidel": "በጣም ጥሩ ነው",
+        "phoneticHint": "bet'am t'iru new",
+        "english": "It is very good / fine",
+        "notes": "Practical everyday reply past basic greetings."
+      },
+      {
+        "id": "l01-10",
+        "tier": "mastery",
+        "promptType": "fidel_nuance",
+        "fidel": "ጠ / ፀ",
+        "phoneticHint": "t'e / ts'e sound & glyph check",
+        "english": "Distinguishing similar fidel characters and sounds",
+        "notes": "Light nuance check without gating Lesson 1 behind a full fidel wall."
+      }
+    ];
+
+    /* ==========================================================================
+       2. CURATED SCENARIO & NUANCE TEMPLATES (MAPPED TO CARD IDs)
+       Enriches cards with authentic Diaspora/everyday scenarios while keeping
+       dynamically generated fallbacks for any newly added JSON cards.
+       ========================================================================== */
+    const CARD_SCENARIOS = {
+      "l01-01": {
+        scenarioPrompt: "You walk into an Ethiopian café in Silver Spring or Addis and want to greet everyone warmly with 'Peace / Hello'. Which Fidel matches?",
+        whySuffix: "ሰላም (Selam) literally means 'peace' and is your universal warm opener."
+      },
+      "l01-02": {
+        scenarioPrompt: "You're catching up with a male cousin or close male friend and want to ask 'How are you?'. Pick the right masculine ending:",
+        whySuffix: "Notice the masculine suffix ነህ (neh) vs. feminine ነሽ (nesh)."
+      },
+      "l01-03": {
+        scenarioPrompt: "You're greeting a female friend or sister and asking 'How are you?'. Which form matches?",
+        whySuffix: "The feminine ending ነሽ (nesh) marks 'you (woman)' in everyday Amharic."
+      },
+      "l01-04": {
+        scenarioPrompt: "You're asking an elder, auntie/uncle, or coworker to pass something politely. Which respectful form of 'Please' fits best?",
+        whySuffix: "እባክዎ (ibakwo) uses the respectful/formal -ዎ (-wo) ending essential for elders and polite requests."
+      },
+      "l01-05": {
+        scenarioPrompt: "You're asking your brother or male friend for a small favor casually. Which 'Please' matches?",
+        whySuffix: "እባክህ (ibakih) uses the masculine -ህ (-ih) ending."
+      },
+      "l01-06": {
+        scenarioPrompt: "You're asking your sister or female friend to hand you the menu. Which 'Please' fits?",
+        whySuffix: "እባክሽ (ibakish) uses the feminine -ሽ (-ish) ending."
+      },
+      "l01-07": {
+        scenarioPrompt: "Someone serves you buna (coffee) and you want to say 'Thank you'. Recognize the Fidel script directly:",
+        whySuffix: "አመሰግናለሁ (ameseginalehu) is one of the highest-frequency words you'll say every day."
+      },
+      "l01-08": {
+        scenarioPrompt: "You've moved past 'Selam' and want to ask an older colleague or group respectfully: 'What are you working on / doing?'",
+        whySuffix: "ምን እየሰሩ ነው? (min iyeseru new?) unlocks real conversation beyond basic greetings."
+      },
+      "l01-09": {
+        scenarioPrompt: "Someone asks 'ምን እየሰሩ ነው?' or how things are going, and you want to reply: 'It is very good / fine.'",
+        whySuffix: "በጣም ጥሩ ነው (bet'am t'iru new) is a natural, confident conversational reply."
+      },
+      "l01-10": {
+        scenarioPrompt: "Script & Sound Nuance Check: Which pair contrasts the ejective 't' sound (t'e) with the ejective 'ts' sound (ts'e)?",
+        whySuffix: "ጠ (t'e, as in ጥሩ t'iru) has a crisp glottal stop, whereas ፀ (ts'e, as in ፀሐይ ts'ehay 'sun') has a sharp ts' release."
+      }
+    };
+
+    /* ==========================================================================
+       3. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+       ========================================================================== */
+    const STORAGE_KEY = "ambessa_l01_retention_v1";
+
+    let lessonCards = JSON.parse(JSON.stringify(DEFAULT_LESSON_DATA));
+
+    const defaultPersisted = {
+      masteredIds: [],
+      needsReviewIds: [],
+      streak: 0,
+      bestStreak: 0
+    };
+
+    let persisted = loadPersistedState();
+
+    const state = {
+      tierFilter: "all",       // "all" | "beginner" | "intermediate" | "mastery"
+      batchIndex: 0,           // 0-based index into 3-card micro-batches
+      stage: 1,                // 1: Primer, 2: Active Drills, 3: Memory Lock-In, 4: Summary
+      trainingWheels: true,    // Toggleable phonetic hints in Primer & Drills (forced OFF in Stage 3)
+      drills: [],              // Current stage drill queue
+      drillIdx: 0,
+      drillAnswered: false,
+      drillWasCorrect: false,
+      selectedOptionIdx: null,
+      builtTiles: [],          // For Drill Type B tile builder
+      availableTiles: [],
+      batchMissedIds: new Set(),
+      batchMasteredIds: new Set(),
+      weakReplayMode: false
+    };
+
+    function loadPersistedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultPersisted };
+        const parsed = JSON.parse(raw);
+        return {
+          masteredIds: Array.isArray(parsed.masteredIds) ? parsed.masteredIds : [],
+          needsReviewIds: Array.isArray(parsed.needsReviewIds) ? parsed.needsReviewIds : [],
+          streak: Number.isFinite(parsed.streak) ? parsed.streak : 0,
+          bestStreak: Number.isFinite(parsed.bestStreak) ? parsed.bestStreak : 0
+        };
+      } catch (e) {
+        return { ...defaultPersisted };
+      }
+    }
+
+    function savePersistedState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(persisted));
+      } catch (e) {
+        // Ignore storage quota errors in restricted sandboxes
+      }
+      updateStatsBar();
+    }
+
+    /* ==========================================================================
+       4. UTILITY HELPERS (SAFE HTML ESCAPING, SHUFFLE, BATCHING)
+       ========================================================================== */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getFilteredCards() {
+      if (state.tierFilter === "all") return lessonCards;
+      return lessonCards.filter(c => c.tier === state.tierFilter);
+    }
+
+    function getMicroBatches() {
+      const filtered = getFilteredCards();
+      const batches = [];
+      for (let i = 0; i < filtered.length; i += 3) {
+        batches.push(filtered.slice(i, i + 3));
+      }
+      return batches.length ? batches : [[]];
+    }
+
+    function getCurrentBatch() {
+      if (state.weakReplayMode) {
+        const weak = lessonCards.filter(c => persisted.needsReviewIds.includes(c.id));
+        return weak.length ? weak.slice(0, 4) : getMicroBatches()[0];
+      }
+      const batches = getMicroBatches();
+      if (state.batchIndex >= batches.length) state.batchIndex = 0;
+      return batches[state.batchIndex] || [];
+    }
+
+    /* ==========================================================================
+       5. ELEVATE-STYLE DRILL GENERATOR (TYPES A, B, C + STAGE 3 LOCK-IN)
+       ========================================================================== */
+    function buildStage2Drills(batch) {
+      const drills = [];
+
+      batch.forEach((card, idx) => {
+        // Choose drill type based on card promptType & rotation across A, B, C
+        const isMultiWord = card.fidel.trim().split(/\s+/).length >= 2 && card.promptType !== "fidel_nuance";
+
+        if (card.promptType === "fidel_nuance") {
+          drills.push(createDrillTypeC(card));
+        } else if (isMultiWord && (idx % 2 === 1 || card.promptType === "beyond_greetings")) {
+          // Ensure Drill Type B (Phrase Builder) appears reliably for multi-word phrases
+          drills.push(createDrillTypeB(card));
+        } else {
+          drills.push(createDrillTypeA(card));
+        }
+      });
+
+      // Guarantee at least one Drill Type C (Script Precision) per round if not already present
+      if (!drills.some(d => d.type === "C") && batch.length > 0) {
+        const target = batch[batch.length - 1];
+        drills.push(createDrillTypeC(target));
+      }
+
+      return drills;
+    }
+
+    // Drill Type A: Social Register & Real-Life Context
+    function createDrillTypeA(card) {
+      const scenario = CARD_SCENARIOS[card.id];
+      const prompt = scenario
+        ? scenario.scenarioPrompt
+        : `Real-Life Context: Which Amharic Fidel phrase means "${card.english}"?`;
+
+      // Pick smart distractors (preferring same promptType/register family like እባክዎ/እባክህ/እባክሽ)
+      const sameFamily = lessonCards.filter(
+        c => c.id !== card.id && c.promptType === card.promptType
+      );
+      const otherCards = lessonCards.filter(
+        c => c.id !== card.id && c.promptType !== card.promptType
+      );
+      const distractorPool = [...shuffleArray(sameFamily), ...shuffleArray(otherCards)];
+      const distractors = distractorPool.slice(0, 3);
+
+      const options = shuffleArray([card, ...distractors]).map(opt => ({
+        cardId: opt.id,
+        fidel: opt.fidel,
+        phoneticHint: opt.phoneticHint,
+        english: opt.english,
+        isCorrect: opt.id === card.id
+      }));
+
+      return {
+        type: "A",
+        typeLabel: "Drill A · Social Register & Context",
+        card,
+        prompt,
+        showFidelStimulus: false,
+        allowHintToggle: true,
+        options,
+        why: scenario
+          ? `${scenario.whySuffix} (${card.notes || ""})`
+          : `${card.fidel} (${card.phoneticHint}) means "${card.english}". ${card.notes || ""}`
+      };
+    }
+
+    // Drill Type B: Conversational Reply / Fidel Phrase Builder
+    function createDrillTypeB(card) {
+      const words = card.fidel.trim().split(/\s+/);
+      let targetTiles = [];
+
+      if (words.length >= 2) {
+        // Split into word tiles + 2 plausible distractor word tiles from other cards
+        targetTiles = [...words];
+      } else {
+        // Fallback: split characters for single-word phrase builder
+        targetTiles = Array.from(card.fidel.trim());
+      }
+
+      const otherWords = lessonCards
+        .filter(c => c.id !== card.id && c.promptType !== "fidel_nuance")
+        .flatMap(c => c.fidel.trim().split(/\s+/))
+        .filter(w => !targetTiles.includes(w));
+
+      const distractors = shuffleArray(Array.from(new Set(otherWords))).slice(0, 2);
+      const scrambled = shuffleArray([...targetTiles, ...distractors]);
+
+      const isReplyCard = card.id === "l01-09";
+      const prompt = isReplyCard
+        ? `Someone asks you "ምን እየሰሩ ነው?" (What are you doing?). Tap the Fidel tiles to reply: "${card.english}"`
+        : `Construct the Amharic Fidel phrase for: "${card.english}"`;
+
+      return {
+        type: "B",
+        typeLabel: "Drill B · Phrase Builder",
+        card,
+        prompt,
+        stimulusFidel: isReplyCard ? "ምን እየሰሩ ነው?" : null,
+        targetFidel: card.fidel.trim(),
+        targetTiles,
+        scrambledTiles: scrambled,
+        allowHintToggle: true,
+        why: `${card.fidel} (${card.phoneticHint}) — ${card.notes || card.english}`
+      };
+    }
+
+    // Drill Type C: Fidel Nuance & Script Precision (Hints OFF by default)
+    function createDrillTypeC(card) {
+      const isNuanceCard = card.promptType === "fidel_nuance";
+      const prompt = isNuanceCard
+        ? "Script & Sound Nuance: Examine these two Amharic Fidel glyphs carefully (no phonetic crutches!). What distinction do they represent?"
+        : "Script Precision Check: Read the Amharic Fidel script directly (phonetic hints OFF) and select its exact English meaning:";
+
+      const otherCards = shuffleArray(lessonCards.filter(c => c.id !== card.id)).slice(0, 3);
+      const options = shuffleArray([card, ...otherCards]).map(opt => ({
+        cardId: opt.id,
+        fidel: null,
+        phoneticHint: opt.phoneticHint,
+        english: opt.english,
+        isCorrect: opt.id === card.id
+      }));
+
+      return {
+        type: "C",
+        typeLabel: "Drill C · Fidel Nuance & Script Precision",
+        card,
+        prompt,
+        showFidelStimulus: true,
+        stimulusFidel: card.fidel,
+        allowHintToggle: false, // Script precision forces direct Fidel reading
+        options,
+        why: isNuanceCard
+          ? `ጠ (t'e) is an ejective 't' while ፀ (ts'e) is an ejective 'ts'. ${card.notes || ""}`
+          : `${card.fidel} is pronounced "${card.phoneticHint}" and means "${card.english}". ${card.notes || ""}`
+      };
+    }
+
+    // Stage 3: Spaced Interleaving Lock-In (Missed cards + 2 random lesson cards, NO phonetic crutches)
+    function buildStage3Drills(batch) {
+      const missedPool = lessonCards.filter(
+        c => state.batchMissedIds.has(c.id) || persisted.needsReviewIds.includes(c.id)
+      );
+      const batchIds = new Set(batch.map(c => c.id));
+      const nonBatchPool = shuffleArray(lessonCards.filter(c => !batchIds.has(c.id)));
+      const fallbackPool = shuffleArray(lessonCards.filter(c => !missedPool.some(m => m.id === c.id)));
+
+      const interleavedExtras = (nonBatchPool.length >= 2 ? nonBatchPool : fallbackPool).slice(0, 2);
+      const combined = [];
+      const seen = new Set();
+
+      [...missedPool, ...interleavedExtras].forEach(card => {
+        if (!seen.has(card.id)) {
+          seen.add(card.id);
+          combined.push(card);
+        }
+      });
+
+      // Guarantee at least 3 lock-in prompts
+      if (combined.length < 3) {
+        shuffleArray(lessonCards).forEach(card => {
+          if (combined.length < 3 && !seen.has(card.id)) {
+            seen.add(card.id);
+            combined.push(card);
+          }
+        });
+      }
+
+      return combined.map(card => {
+        const isInterleavedFromOutside = !batchIds.has(card.id);
+        const otherCards = shuffleArray(lessonCards.filter(c => c.id !== card.id)).slice(0, 3);
+        const options = shuffleArray([card, ...otherCards]).map(opt => ({
+          cardId: opt.id,
+          fidel: null,
+          english: opt.english,
+          isCorrect: opt.id === card.id
+        }));
+
+        return {
+          type: "LOCKIN",
+          typeLabel: isInterleavedFromOutside
+            ? "Spaced Interleaving · Recall Check (No Hints)"
+            : "Memory Lock-In · Script Verification (No Hints)",
+          card,
+          prompt: "Read the Amharic Fidel script without phonetic training wheels and lock in its meaning:",
+          showFidelStimulus: true,
+          stimulusFidel: card.fidel,
+          allowHintToggle: false,
+          options,
+          why: `${card.fidel} (${card.phoneticHint}) → "${card.english}". ${card.notes || ""}`
+        };
+      });
+    }
+
+    /* ==========================================================================
+       6. HEADER, STATS & STEPPER RENDERING
+       ========================================================================== */
+    function updateStatsBar() {
+      const total = lessonCards.length || 1;
+      const masteredCount = persisted.masteredIds.filter(id =>
+        lessonCards.some(c => c.id === id)
+      ).length;
+      const masteryPct = Math.round((masteredCount / total) * 100);
+
+      const reviewCount = persisted.needsReviewIds.filter(id =>
+        lessonCards.some(c => c.id === id)
+      ).length;
+
+      document.getElementById("stat-mastery").textContent = `${masteryPct}%`;
+      document.getElementById("stat-streak").textContent = `${persisted.streak} 🔥`;
+      document.getElementById("stat-review").textContent = `${reviewCount}`;
+
+      // Update pill counts dynamically
+      const allPill = document.getElementById("pill-all");
+      if (allPill) allPill.textContent = `Full Lesson (${lessonCards.length})`;
+
+      const batches = getMicroBatches();
+      const currentBatch = getCurrentBatch();
+      const batchInd = document.getElementById("batch-indicator");
+      if (state.weakReplayMode) {
+        batchInd.textContent = `Weak-Spot Replay · ${currentBatch.length} Card(s)`;
+      } else {
+        batchInd.textContent = `Micro-Batch ${state.batchIndex + 1} of ${batches.length} · ${currentBatch.length} Cards`;
+      }
+    }
+
+    function updateStepper() {
+      const steps = [
+        document.getElementById("step-1"),
+        document.getElementById("step-2"),
+        document.getElementById("step-3")
+      ];
+
+      steps.forEach((el, index) => {
+        const stepNum = index + 1;
+        el.classList.remove("active", "completed");
+        if (state.stage === stepNum) {
+          el.classList.add("active");
+        } else if (state.stage > stepNum) {
+          el.classList.add("completed");
+        }
+      });
+    }
+
+    /* ==========================================================================
+       7. STAGE RENDERERS (1: PRIMER, 2: DRILLS, 3: LOCK-IN, 4: SUMMARY)
+       ========================================================================== */
+    function render() {
+      updateStatsBar();
+      updateStepper();
+
+      const arena = document.getElementById("stage-arena");
+      if (state.stage === 1) {
+        renderStage1Primer(arena);
+      } else if (state.stage === 2 || state.stage === 3) {
+        renderDrillStage(arena);
+      } else {
+        renderSummaryStage(arena);
+      }
+    }
+
+    // --- STAGE 1: KINNU-STYLE BITE-SIZED PRIMER ---
+    function renderStage1Primer(arena) {
+      const batch = getCurrentBatch();
+
+      const cardsHtml = batch.map(card => {
+        const tierClass = `badge-${escapeHtml(card.tier)}`;
+        const dimClass = state.trainingWheels ? "" : "dimmed";
+        return `
+          <article class="primer-card">
+            <div>
+              <div class="primer-meta">
+                <span class="badge ${tierClass}">${escapeHtml(card.tier)} · ${escapeHtml(card.promptType.replace("_", " "))}</span>
+                <span class="badge-id">${escapeHtml(card.id)}</span>
+              </div>
+              <div class="fidel-hero" style="margin-top: 12px;" lang="am">${escapeHtml(card.fidel)}</div>
+              <div class="phonetic-line ${dimClass}" style="margin-top: 10px;">
+                ${escapeHtml(card.phoneticHint)}
+              </div>
+              <div class="english-line" style="margin-top: 4px;">
+                ${escapeHtml(card.english)}
+              </div>
+            </div>
+            ${card.notes ? `<div class="note-box">${escapeHtml(card.notes)}</div>` : ""}
+          </article>
+        `;
+      }).join("");
+
+      arena.innerHTML = `
+        <div class="stage-header">
+          <div class="stage-title-wrap">
+            <h2>Stage 1: Kinnu-Style Bite-Sized Primer</h2>
+            <p>Absorb these ${batch.length} cards script-first. Toggle phonetic training wheels off to test your Fidel reading before drills.</p>
+          </div>
+          <button type="button" class="wheels-toggle ${state.trainingWheels ? "on" : ""}" id="primer-wheels-btn">
+            <span class="wheels-dot"></span>
+            <span>Training Wheels: ${state.trainingWheels ? "ON" : "DIMMED"}</span>
+          </button>
+        </div>
+
+        <div class="primer-grid">
+          ${cardsHtml}
+        </div>
+
+        <div class="stage-footer-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="skip-to-drills-btn">
+            Skip Primer (I know these)
+          </button>
+          <button type="button" class="btn btn-primary" id="start-drills-btn">
+            Lock In &amp; Start Drills →
+          </button>
+        </div>
+      `;
+
+      document.getElementById("primer-wheels-btn").addEventListener("click", () => {
+        state.trainingWheels = !state.trainingWheels;
+        render();
+      });
+
+      const startDrills = () => {
+        state.batchMissedIds = new Set();
+        state.batchMasteredIds = new Set();
+        state.drills = buildStage2Drills(batch);
+        state.drillIdx = 0;
+        setupCurrentDrill();
+        state.stage = 2;
+        render();
+      };
+
+      document.getElementById("start-drills-btn").addEventListener("click", startDrills);
+      document.getElementById("skip-to-drills-btn").addEventListener("click", startDrills);
+    }
+
+    function setupCurrentDrill() {
+      const drill = state.drills[state.drillIdx];
+      state.drillAnswered = false;
+      state.drillWasCorrect = false;
+      state.selectedOptionIdx = null;
+      state.builtTiles = [];
+
+      if (drill && drill.type === "B") {
+        state.availableTiles = drill.scrambledTiles.map((text, idx) => ({
+          id: idx,
+          text,
+          used: false
+        }));
+      } else {
+        state.availableTiles = [];
+      }
+
+      // In Stage 3 (Memory Lock-In) and Drill Type C, force phonetic hints OFF by default
+      if (state.stage === 3 || (drill && drill.type === "C")) {
+        state.trainingWheels = false;
+      }
+    }
+
+    // --- STAGE 2 & 3: ELEVATE-STYLE DRILLS & SPACED INTERLEAVING ---
+    function renderDrillStage(arena) {
+      const drill = state.drills[state.drillIdx];
+      if (!drill) {
+        advanceAfterDrills();
+        return;
+      }
+
+      const totalDrills = state.drills.length;
+      const progressPct = Math.round(((state.drillIdx + (state.drillAnswered ? 1 : 0)) / totalDrills) * 100);
+      const isStage3 = state.stage === 3;
+
+      const stageHeading = isStage3
+        ? "Stage 3: Memory Lock-In (Spaced Interleaving)"
+        : "Stage 2: Elevate-Style Active Drills";
+
+      const stageDesc = isStage3
+        ? "Phonetic crutches are locked OFF. Prove you can recognize the Fidel script directly."
+        : "Apply social register, build conversational replies, and sharpen Fidel precision.";
+
+      let interactionHtml = "";
+
+      if (drill.type === "B") {
+        // Phrase Builder UI
+        const trayHtml = state.builtTiles.length === 0
+          ? `<span class="builder-placeholder">Tap the Fidel tiles below in order...</span>`
+          : state.builtTiles.map((tile, pos) => `
+              <button type="button" class="fidel-tile in-tray" data-tray-pos="${pos}" ${state.drillAnswered ? "disabled" : ""} lang="am">
+                ${escapeHtml(tile.text)}
+              </button>
+            `).join("");
+
+        const bankHtml = state.availableTiles.map(tile => `
+          <button type="button" class="fidel-tile ${tile.used ? "used" : ""}" data-bank-id="${tile.id}" ${state.drillAnswered || tile.used ? "disabled" : ""} lang="am">
+            ${escapeHtml(tile.text)}
+          </button>
+        `).join("");
+
+        const trayStatusClass = state.drillAnswered
+          ? (state.drillWasCorrect ? "correct" : "wrong")
+          : (state.builtTiles.length > 0 ? "has-items" : "");
+
+        interactionHtml = `
+          <div>
+            <div class="builder-tray ${trayStatusClass}" id="builder-tray">${trayHtml}</div>
+            <div class="tile-bank" id="tile-bank">${bankHtml}</div>
+            ${!state.drillAnswered ? `
+              <div style="display:flex; gap:10px; margin-top:10px;">
+                <button type="button" class="btn btn-emerald" id="check-builder-btn" ${state.builtTiles.length === 0 ? "disabled" : ""}>
+                  Check Phrase
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="clear-builder-btn" ${state.builtTiles.length === 0 ? "disabled" : ""}>
+                  Clear Tiles
+                </button>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      } else {
+        // Multiple Choice UI (Drill A, Drill C, Stage 3 Lock-In)
+        const hasFidelOptions = drill.options.some(o => Boolean(o.fidel));
+        const optionsHtml = drill.options.map((opt, idx) => {
+          let stateClass = "";
+          if (state.drillAnswered) {
+            if (opt.isCorrect) stateClass = "correct";
+            else if (idx === state.selectedOptionIdx) stateClass = "wrong";
+          }
+
+          return `
+            <button type="button" class="option-btn ${stateClass}" data-opt-idx="${idx}" ${state.drillAnswered ? "disabled" : ""}>
+              <div>
+                ${opt.fidel ? `<div class="option-fidel" lang="am">${escapeHtml(opt.fidel)}</div>` : ""}
+                <div class="option-sub" style="${opt.fidel ? "" : "font-size:0.98rem; color:var(--ink-charcoal);"}">
+                  ${opt.fidel
+                    ? (state.trainingWheels || state.drillAnswered ? escapeHtml(opt.phoneticHint) : "Read Fidel directly")
+                    : escapeHtml(opt.english)}
+                </div>
+              </div>
+              <span style="font-weight:800; font-size:0.85rem;">
+                ${state.drillAnswered ? (opt.isCorrect ? "✓" : (idx === state.selectedOptionIdx ? "✕" : "")) : ""}
+              </span>
+            </button>
+          `;
+        }).join("");
+
+        interactionHtml = `
+          <div class="options-grid ${hasFidelOptions ? "two-col" : ""}">
+            ${optionsHtml}
+          </div>
+        `;
+      }
+
+      const feedbackHtml = state.drillAnswered ? `
+        <div class="feedback-banner ${state.drillWasCorrect ? "success" : "error"}">
+          <div class="feedback-head">
+            <span>${state.drillWasCorrect ? "✓ Spot on! (+1 Streak)" : "✕ Not quite — added to Needs Review"}</span>
+            <span>${escapeHtml(drill.card.id)}</span>
+          </div>
+          <div class="feedback-why">${escapeHtml(drill.why)}</div>
+        </div>
+        <div class="stage-footer-actions" style="justify-content:flex-end;">
+          <button type="button" class="btn btn-primary" id="next-drill-btn">
+            ${state.drillIdx + 1 < totalDrills ? "Continue →" : (isStage3 ? "Complete Round →" : "Enter Memory Lock-In →")}
+          </button>
+        </div>
+      ` : "";
+
+      arena.innerHTML = `
+        <div class="stage-header">
+          <div class="stage-title-wrap">
+            <h2>${stageHeading}</h2>
+            <p>${stageDesc}</p>
+          </div>
+          ${drill.allowHintToggle && !isStage3 ? `
+            <button type="button" class="wheels-toggle ${state.trainingWheels ? "on" : ""}" id="drill-wheels-btn">
+              <span class="wheels-dot"></span>
+              <span>Hints: ${state.trainingWheels ? "ON" : "OFF"}</span>
+            </button>
+          ` : `
+            <span class="badge badge-mastery">No-Crutch Mode</span>
+          `}
+        </div>
+
+        <div class="drill-progress-wrap">
+          <div class="drill-progress-bar">
+            <div class="drill-progress-fill" style="width: ${progressPct}%"></div>
+          </div>
+          <span class="drill-counter">${state.drillIdx + 1} / ${totalDrills}</span>
+        </div>
+
+        <span class="drill-type-tag">${escapeHtml(drill.typeLabel)}</span>
+
+        <div class="drill-prompt-card">
+          <div class="drill-question">${escapeHtml(drill.prompt)}</div>
+          ${drill.stimulusFidel ? `<div class="drill-fidel-stimulus" lang="am">${escapeHtml(drill.stimulusFidel)}</div>` : ""}
+          ${drill.type === "B" && (state.trainingWheels || state.drillAnswered) ? `
+            <div class="drill-hint-reveal">Phonetic guide: ${escapeHtml(drill.card.phoneticHint)}</div>
+          ` : ""}
+        </div>
+
+        ${interactionHtml}
+        ${feedbackHtml}
+      `;
+
+      // Bind optional hint toggle
+      const wheelsBtn = document.getElementById("drill-wheels-btn");
+      if (wheelsBtn) {
+        wheelsBtn.addEventListener("click", () => {
+          state.trainingWheels = !state.trainingWheels;
+          render();
+        });
+      }
+
+      // Bind interactions
+      if (drill.type === "B" && !state.drillAnswered) {
+        document.querySelectorAll("[data-bank-id]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const tileId = Number(btn.getAttribute("data-bank-id"));
+            const tile = state.availableTiles.find(t => t.id === tileId);
+            if (tile && !tile.used) {
+              tile.used = true;
+              state.builtTiles.push(tile);
+              render();
+            }
+          });
+        });
+
+        document.querySelectorAll("[data-tray-pos]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const pos = Number(btn.getAttribute("data-tray-pos"));
+            const removed = state.builtTiles.splice(pos, 1)[0];
+            if (removed) {
+              const bankTile = state.availableTiles.find(t => t.id === removed.id);
+              if (bankTile) bankTile.used = false;
+              render();
+            }
+          });
+        });
+
+        document.getElementById("check-builder-btn").addEventListener("click", () => {
+          const userPhrase = state.builtTiles.map(t => t.text).join(" ");
+          const targetPhrase = drill.targetTiles.join(" ");
+          recordDrillResult(drill.card.id, userPhrase === targetPhrase);
+          render();
+        });
+
+        document.getElementById("clear-builder-btn").addEventListener("click", () => {
+          state.builtTiles = [];
+          state.availableTiles.forEach(t => { t.used = false; });
+          render();
+        });
+      } else if (!state.drillAnswered) {
+        document.querySelectorAll("[data-opt-idx]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-opt-idx"));
+            state.selectedOptionIdx = idx;
+            const chosen = drill.options[idx];
+            recordDrillResult(drill.card.id, Boolean(chosen && chosen.isCorrect));
+            render();
+          });
+        });
+      }
+
+      const nextBtn = document.getElementById("next-drill-btn");
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+          if (state.drillIdx + 1 < totalDrills) {
+            state.drillIdx++;
+            setupCurrentDrill();
+            render();
+          } else {
+            advanceAfterDrills();
+          }
+        });
+      }
+    }
+
+    function recordDrillResult(cardId, isCorrect) {
+      state.drillAnswered = true;
+      state.drillWasCorrect = isCorrect;
+
+      if (isCorrect) {
+        persisted.streak += 1;
+        if (persisted.streak > persisted.bestStreak) {
+          persisted.bestStreak = persisted.streak;
+        }
+        state.batchMasteredIds.add(cardId);
+
+        if (!persisted.masteredIds.includes(cardId)) {
+          persisted.masteredIds.push(cardId);
+        }
+        // Clear from needsReview if answered correctly in Stage 3 Lock-In
+        if (state.stage === 3) {
+          persisted.needsReviewIds = persisted.needsReviewIds.filter(id => id !== cardId);
+          state.batchMissedIds.delete(cardId);
+        }
+      } else {
+        persisted.streak = 0;
+        state.batchMissedIds.add(cardId);
+        state.batchMasteredIds.delete(cardId);
+        if (!persisted.needsReviewIds.includes(cardId)) {
+          persisted.needsReviewIds.push(cardId);
+        }
+      }
+
+      savePersistedState();
+    }
+
+    function advanceAfterDrills() {
+      if (state.stage === 2) {
+        // Transition to Stage 3: Memory Lock-In (Spaced Interleaving)
+        const batch = getCurrentBatch();
+        state.drills = buildStage3Drills(batch);
+        state.drillIdx = 0;
+        setupCurrentDrill();
+        state.stage = 3;
+        render();
+      } else {
+        // Transition to Completion Summary
+        state.stage = 4;
+        render();
+      }
+    }
+
+    // --- STAGE 4: LESSON COMPLETION & SUMMARY SCREEN ---
+    function renderSummaryStage(arena) {
+      const total = lessonCards.length || 1;
+      const masteredCards = lessonCards.filter(c => persisted.masteredIds.includes(c.id));
+      const weakCards = lessonCards.filter(c => persisted.needsReviewIds.includes(c.id));
+      const masteryPct = Math.round((masteredCards.length / total) * 100);
+
+      const batches = getMicroBatches();
+      const hasNextBatch = !state.weakReplayMode && state.batchIndex + 1 < batches.length;
+
+      const masteredChips = masteredCards.length
+        ? masteredCards.map(c => `
+            <span class="summary-chip">
+              <span class="fidel-mini" lang="am">${escapeHtml(c.fidel)}</span>
+              <span>${escapeHtml(c.english)}</span>
+            </span>
+          `).join("")
+        : `<span style="font-size:0.84rem; color:var(--ink-muted);">Complete drills to build mastery.</span>`;
+
+      const weakChips = weakCards.length
+        ? weakCards.map(c => `
+            <span class="summary-chip" style="border-color:rgba(184,72,38,0.4);">
+              <span class="fidel-mini" lang="am">${escapeHtml(c.fidel)}</span>
+              <span>${escapeHtml(c.english)}</span>
+            </span>
+          `).join("")
+        : `<span style="font-size:0.84rem; color:var(--accent-emerald-dark); font-weight:600;">Zero weak spots! All tested scripts locked in.</span>`;
+
+      arena.innerHTML = `
+        <div class="summary-hero">
+          <div class="summary-score-ring">
+            <strong>${masteryPct}%</strong>
+            <span>Mastery</span>
+          </div>
+          <h2 style="font-size:1.35rem; font-weight:800;">Micro-Batch Locked In!</h2>
+          <p style="font-size:0.9rem; color:var(--ink-muted); max-width:520px;">
+            Your progress and weak spots are saved locally in your browser. Replay weak cards with spaced interleaving or advance to the next batch.
+          </p>
+        </div>
+
+        <div class="summary-lists">
+          <div class="summary-box">
+            <h3>
+              <span>✓ Mastered Fidel &amp; Phrases</span>
+              <span>${masteredCards.length} / ${lessonCards.length}</span>
+            </h3>
+            <div class="summary-chip-list">${masteredChips}</div>
+          </div>
+
+          <div class="summary-box">
+            <h3>
+              <span>↺ Weak Spots (Saved for Interleaving)</span>
+              <span>${weakCards.length}</span>
+            </h3>
+            <div class="summary-chip-list">${weakChips}</div>
+          </div>
+        </div>
+
+        <div class="stage-footer-actions">
+          <button type="button" class="btn btn-secondary" id="replay-weak-btn" ${weakCards.length === 0 ? "disabled" : ""}>
+            ↺ Replay Weak Cards (${weakCards.length})
+          </button>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button type="button" class="btn btn-secondary" id="restart-batch-btn">
+              Repeat Current Batch
+            </button>
+            <button type="button" class="btn btn-primary" id="next-batch-btn">
+              ${hasNextBatch ? "Next Batch →" : "Start From Batch 1 →"}
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("replay-weak-btn").addEventListener("click", () => {
+        if (weakCards.length === 0) return;
+        state.weakReplayMode = true;
+        state.trainingWheels = false;
+        state.stage = 1;
+        render();
+      });
+
+      document.getElementById("restart-batch-btn").addEventListener("click", () => {
+        state.trainingWheels = true;
+        state.stage = 1;
+        render();
+      });
+
+      document.getElementById("next-batch-btn").addEventListener("click", () => {
+        state.weakReplayMode = false;
+        if (hasNextBatch) {
+          state.batchIndex += 1;
+        } else {
+          state.batchIndex = 0;
+        }
+        state.trainingWheels = true;
+        state.stage = 1;
+        render();
+      });
+    }
+
+    /* ==========================================================================
+       8. TIER FILTER PILLS & JSON CURRICULUM STUDIO DRAWER WIRING
+       ========================================================================== */
+    function initTierPills() {
+      document.querySelectorAll(".tier-pill").forEach(pill => {
+        pill.addEventListener("click", () => {
+          const tier = pill.getAttribute("data-tier");
+          state.tierFilter = tier;
+          state.batchIndex = 0;
+          state.weakReplayMode = false;
+          state.stage = 1;
+          state.trainingWheels = tier === "beginner" || tier === "all";
+
+          document.querySelectorAll(".tier-pill").forEach(p => p.classList.remove("active"));
+          pill.classList.add("active");
+          render();
+        });
+      });
+    }
+
+    function initCurriculumStudio() {
+      const toggleBtn = document.getElementById("studio-toggle-btn");
+      const chevron = document.getElementById("studio-chevron");
+      const body = document.getElementById("studio-body");
+      const editor = document.getElementById("json-editor");
+      const statusEl = document.getElementById("studio-status");
+
+      editor.value = JSON.stringify(lessonCards, null, 2);
+
+      function showStudioStatus(msg, isOk) {
+        statusEl.textContent = msg;
+        statusEl.className = `studio-status ${isOk ? "ok" : "err"}`;
+        statusEl.classList.remove("hidden");
+      }
+
+      toggleBtn.addEventListener("click", () => {
+        const isHidden = body.classList.toggle("hidden");
+        toggleBtn.setAttribute("aria-expanded", String(!isHidden));
+        chevron.textContent = isHidden ? "▼ Open" : "▲ Close";
+      });
+
+      document.getElementById("reload-json-btn").addEventListener("click", () => {
+        try {
+          const parsed = JSON.parse(editor.value);
+          if (!Array.isArray(parsed) || parsed.length === 0) {
+            throw new Error("JSON must be a non-empty array of card objects.");
+          }
+          parsed.forEach((c, idx) => {
+            if (!c.id || !c.fidel || !c.english || !c.phoneticHint || !c.tier || !c.promptType) {
+              throw new Error(`Card at index ${idx} is missing required fields (id, tier, promptType, fidel, phoneticHint, english).`);
+            }
+          });
+
+          lessonCards = parsed;
+          state.tierFilter = "all";
+          state.batchIndex = 0;
+          state.weakReplayMode = false;
+          state.stage = 1;
+          state.trainingWheels = true;
+
+          document.querySelectorAll(".tier-pill").forEach(p => p.classList.remove("active"));
+          document.getElementById("pill-all").classList.add("active");
+
+          showStudioStatus(`✓ Loaded ${lessonCards.length} cards into Project Ambessa!`, true);
+          render();
+        } catch (err) {
+          showStudioStatus(`✕ Invalid JSON: ${err.message}`, false);
+        }
+      });
+
+      document.getElementById("copy-json-btn").addEventListener("click", () => {
+        editor.select();
+        let copied = false;
+        try {
+          copied = document.execCommand("copy");
+        } catch (e) {
+          copied = false;
+        }
+        if (copied) {
+          showStudioStatus("✓ Lesson JSON copied to clipboard.", true);
+        } else {
+          showStudioStatus("Select all text inside the editor box and press Ctrl/Cmd + C.", true);
+        }
+      });
+
+      document.getElementById("download-json-btn").addEventListener("click", () => {
+        try {
+          const blob = new Blob([editor.value], { type: "application/json;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "lesson-01.json";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showStudioStatus("✓ Downloaded lesson-01.json locally.", true);
+        } catch (e) {
+          showStudioStatus("Unable to trigger file download in this browser view.", false);
+        }
+      });
+
+      document.getElementById("reset-progress-btn").addEventListener("click", () => {
+        persisted = { ...defaultPersisted };
+        savePersistedState();
+        state.batchMissedIds = new Set();
+        state.batchMasteredIds = new Set();
+        state.weakReplayMode = false;
+        state.stage = 1;
+        showStudioStatus("✓ Cleared localStorage mastery, streak, and review queue.", true);
+        render();
+      });
+    }
+
+    // Boot application
+    window.addEventListener("DOMContentLoaded", () => {
+      initTierPills();
+      initCurriculumStudio();
+      render();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+[
+  {
+    "id": "l01-01",
+    "tier": "beginner",
+    "promptType": "warm_up",
+    "fidel": "ሰላም",
+    "phoneticHint": "Selam",
+    "english": "Hello (Peace)"
+   
+  },
+  {
+    "id": "l01-02",
+    "tier": "beginner",
+    "promptType": "warm_up",
+    "fidel": "እንዴት ነህ",
+    "phoneticHint": "endet neh",
+    "english": "How are you (Man)"
+    
+  },
+  {
+    "id": "l01-03",
+    "tier": "beginner",
+    "promptType": "warm_up",
+    "fidel": "እንዴት ነሽ",
+    "phoneticHint": "endet nesh",
+    "english": "How are you (Woman)"
+  },
+  {
+    "id": "l01-04",
+    "tier": "beginner",
+    "promptType": "warm_up",
+    "fidel": "እባክዎ",
+    "phoneticHint": "ibakwo",
+    "english": "Please (Formal)"
+  },
+  {
+    "id": "l01-05",
+    "tier": "beginner",
+    "promptType": "warm_up",
+    "fidel": "እባክህ",
+    "phoneticHint": "ibakih",
+    "english": "Please (Man)"
+  },
+  {
+    "id": "l01-06",
+    "tier": "beginner",
+    "promptType": "warm_up",
+    "fidel": "እባክሽ",
+    "phoneticHint": "ibakish",
+    "english": "Please (Woman)"
+    
+  },
+  {
+    "id": "l01-07",
+    "tier": "beginner",
+    "promptType": "warm_up",
+    "fidel": "አመሰግናለሁ",
+    "phoneticHint": "ameseginalehu",
+    "english": "Thank you",
+    "notes": "Core everyday word"
+  },
+  {
+    "id": "l01-08",
+    "tier": "intermediate",
+    "promptType": "beyond_greetings",
+    "fidel": "ምን እየሰሩ ነው?",
+    "phoneticHint": "min iyeseru new?",
+    "english": "What are you working on / doing? (respectful/plural)",
+    "notes": "Helps greeting-familiar testers move into real conversation."
+  },
+  {
+    "id": "l01-09",
+    "tier": "intermediate",
+    "promptType": "beyond_greetings",
+    "fidel": "በጣም ጥሩ ነው",
+    "phoneticHint": "bet'am t'iru new",
+    "english": "It is very good / fine",
+    "notes": "Practical everyday reply past basic greetings."
+  },
+  {
+    "id": "l01-10",
+    "tier": "mastery",
+    "promptType": "fidel_nuance",
+    "fidel": "ጠ / ፀ",
+    "phoneticHint": "t'e / ts'e sound & glyph check",
+    "english": "Distinguishing similar fidel characters and sounds",
+    "notes": "Light nuance check without gating Lesson 1 behind a full fidel wall."
+  },
+  {
+    "id": "l01-11",
+    "tier": "beginner",
+    "promptType": "warm_up",
+    "fidel": "አመሰግናለሁ",
+    "phoneticHint": "ameseginalehu",
+    "english": "Thank you",
+    "notes": "Everyday all-purpose thank-you. Great core starter card for learners building early confidence."
+  },
+  {
+    "id": "l01-12",
+    "tier": "beginner",
+    "promptType": "warm_up",
+    "fidel": "ደህና ነኝ",
+    "phoneticHint": "dehna negn",
+    "english": "I am well / I'm good",
+    "notes": "Common reply when someone asks how you're doing."
+  },
+  {
+    "id": "l01-13",
+    "tier": "beginner",
+    "promptType": "beyond_greetings",
+    "fidel": "ውሃ እባክዎ",
+    "phoneticHint": "wuha ebakwo",
+    "english": "Water, please (polite)",
+    "notes": "Practical everyday request using the polite/respectful 'please' form (እባክዎ)."
+  },
+  {
+    "id": "l01-14",
+    "tier": "mastery",
+    "promptType": "beyond_greetings",
+    "fidel": "አልገባኝም",
+    "phoneticHint": "algebagnim",
+    "english": "I don't understand",
+    "notes": "High-value real-world phrase so learners can say they didn't follow a price, direction, or explanation instead of guessing."
+  },
+  {
+    "id": "l01-15",
+    "tier": "mastery",
+    "promptType": "beyond_greetings",
+    "fidel": "ቀስ ብለው ይናገሩ",
+    "phoneticHint": "kes bilew yinageru",
+    "english": "Please speak slowly (respectful)",
+    "notes": "Uses respectful/polite verb form to keep a real conversation going at a comfortable pace."
+  },
+  {
+    "id": "l01-16",
+    "tier": "mastery",
+    "promptType": "beyond_greetings",
+    "fidel": "በጣም አመሰግናለሁ",
+    "phoneticHint": "betam ameseginalehu",
+    "english": "Thank you very much",
+    "notes": "Adds 'betam' (very/a lot) to emphasize gratitude naturally in conversation."
+  },
+  {
+    "id": "l01-17",
+    "tier": "beginner",
+    "promptType": "warm_up",
+    "fidel": "አዎ",
+    "phoneticHint": "awo",
+    "english": "Yes",
+    "notes": "Simple affirmative starter word; great for low-friction early confidence."
+  },
+  {
+    "id": "l01-18",
+    "tier": "beginner",
+    "promptType": "warm_up",
+    "fidel": "እሺ",
+    "phoneticHint": "ishi",
+    "english": "Okay / Agreed",
+    "notes": "Very common everyday agreement word in casual and practical situations."
+  },
+  {
+    "id": "l01-19",
+    "tier": "beginner",
+    "promptType": "beyond_greetings",
+    "fidel": "ይቅርታ",
+    "phoneticHint": "yiqirta",
+    "english": "Excuse me / Sorry",
+    "notes": "Useful starter phrase for getting past someone or smoothing over a minor slip."
+  },
+  {
+    "id": "l01-20",
+    "tier": "mastery",
+    "promptType": "beyond_greetings",
+    "fidel": "እንግሊዝኛ ትችላለህ?",
+    "phoneticHint": "inglizigna tichilaleh?",
+    "english": "Do you speak English? (to a man)",
+    "notes": "Practical conversational fallback when you need to check shared language before continuing."
+  },
+  {
+    "id": "l01-21",
+    "tier": "mastery",
+    "promptType": "beyond_greetings",
+    "fidel": "ደግመው ይበሉልኝ",
+    "phoneticHint": "degmew yibelulign",
+    "english": "Please say that again (respectful)",
+    "notes": "Lets learners recover naturally in real conversation when a phrase goes by too fast."
+  },
+  {
+    "id": "l01-22",
+    "tier": "mastery",
+    "promptType": "beyond_greetings",
+    "fidel": "ትንሽ አማርኛ ነው የምችለው",
+    "phoneticHint": "tinish amarigna new yemichilew",
+    "english": "I speak a little Amharic",
+    "notes": "Sets realistic expectations right away so speakers adjust their pace and vocabulary."
+  },
+  {
+    "id": "l01-23",
+    "tier": "intermediate",
+    "promptType": "beyond_greetings",
+    "fidel": "ስንት ነው?",
+    "phoneticHint": "sint new?",
+    "english": "How much is it? (price)",
+    "notes": "Essential practical question for markets, shops, or quick errands once basic greetings feel comfortable."
+  },
+  {
+    "id": "l01-24",
+    "tier": "intermediate",
+    "promptType": "beyond_greetings",
+    "fidel": "የት ነው?",
+    "phoneticHint": "yet new?",
+    "english": "Where is it?",
+    "notes": "Pairs naturally with a place or item name to ask where something is located."
+  },
+  {
+    "id": "l01-25",
+    "tier": "intermediate",
+    "promptType": "beyond_greetings",
+    "fidel": "አለ?",
+    "phoneticHint": "ale?",
+    "english": "Is there any? / Do you have it?",
+    "notes": "Handy everyday check for whether an item or service is available right now."
+  }
+]
